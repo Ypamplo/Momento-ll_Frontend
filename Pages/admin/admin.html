@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CavyBank — Administración</title>
+    <meta name="description" content="Panel de administración de usuarios de CavyBank." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-logo">
+            <div class="logo-mark">CB</div>
+            <div class="logo-texto">
+                <span class="logo-nombre">CAVY BANK</span>
+                <span class="logo-badge">Admin</span>
+            </div>
+        </div>
+        <div class="topbar-acciones">
+            <span class="admin-label">👤 Administrador</span>
+            <button class="btn-cerrar" onclick="cerrarSesionAdmin()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="sec-header">
+            <div>
+                <h1 class="sec-titulo">Administración de Usuarios</h1>
+                <p class="sec-sub">Gestiona los clientes del sistema (CRUD completo)</p>
+            </div>
+            <button class="btn btn-primary" onclick="abrirModalAgregar()">
+                ＋ Agregar usuario
+            </button>
+        </div>
+
+        <div id="alerta-global" class="alerta" style="display:none;"></div>
+
+        <div class="tabla-wrapper">
+            <table class="tabla-usuarios" id="tabla-usuarios">
+                <thead>
+                    <tr>
+                        <th>Identificación</th>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Celular</th>
+                        <th>Estado</th>
+                        <th>Intentos</th>
+                        <th class="col-acciones">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-usuarios"></tbody>
+            </table>
+            <div id="tabla-vacia" class="tabla-vacia" style="display:none;">
+                No hay usuarios registrados en el sistema.
+            </div>
+        </div>
+
+    </main>
+
+    <div class="modal-overlay" id="modal-editar"
+         style="display:none;"
+         onclick="cerrarModalSiOverlay(event,'modal-editar')">
+        <div class="modal-card">
+            <button class="modal-cerrar" onclick="cerrarModal('modal-editar')">✕</button>
+            <h2 class="modal-titulo">✏️ Editar Usuario</h2>
+            <p class="modal-sub">Los campos vacíos no se modificarán.</p>
+
+            <div id="alerta-editar" class="alerta" style="display:none;"></div>
+
+            <input type="hidden" id="editar-usuario-key" />
+
+            <div class="campo">
+                <label for="editar-nombre">Nombre completo</label>
+                <input type="text" id="editar-nombre" placeholder="Nombre" />
+            </div>
+            <div class="campo">
+                <label for="editar-celular">Celular</label>
+                <input type="tel" id="editar-celular" placeholder="Celular" />
+            </div>
+            <div class="campo">
+                <label for="editar-password">
+                    Nueva contraseña <span class="campo-opt">(opcional)</span>
+                </label>
+                <input type="password" id="editar-password" placeholder="Mínimo 6 caracteres" />
+            </div>
+
+            <div class="modal-btns">
+                <button class="btn btn-outline" onclick="cerrarModal('modal-editar')">Cancelar</button>
+                <button class="btn btn-primary" onclick="guardarEdicion()">Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-eliminar"
+         style="display:none;"
+         onclick="cerrarModalSiOverlay(event,'modal-eliminar')">
+        <div class="modal-card modal-peligro">
+            <button class="modal-cerrar" onclick="cerrarModal('modal-eliminar')">✕</button>
+            <div class="peligro-icono">🗑️</div>
+            <h2 class="modal-titulo">Confirmar eliminación</h2>
+
+            <p class="modal-sub" id="eliminar-msg">¿Seguro que deseas eliminar este usuario?</p>
+
+            <input type="hidden" id="eliminar-usuario-key" />
+
+            <div class="modal-btns">
+                <button class="btn btn-outline" onclick="cerrarModal('modal-eliminar')">Cancelar</button>
+                <button class="btn btn-danger" onclick="confirmarEliminar()">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-agregar"
+         style="display:none;"
+         onclick="cerrarModalSiOverlay(event,'modal-agregar')">
+        <div class="modal-card">
+            <button class="modal-cerrar" onclick="cerrarModal('modal-agregar')">✕</button>
+            <h2 class="modal-titulo">➕ Nuevo Usuario</h2>
+
+            <div id="alerta-agregar" class="alerta" style="display:none;"></div>
+
+            <div class="campo">
+                <label for="agregar-id">Identificación</label>
+                <input type="text" id="agregar-id" placeholder="Cédula o documento" />
+            </div>
+            <div class="campo">
+                <label for="agregar-nombre">Nombre completo</label>
+                <input type="text" id="agregar-nombre" placeholder="Nombre completo" />
+            </div>
+            <div class="campo">
+                <label for="agregar-celular">Celular</label>
+                <input type="tel" id="agregar-celular" placeholder="Número de celular" />
+            </div>
+            <div class="campo">
+                <label for="agregar-usuario">Usuario</label>
+                <input type="text" id="agregar-usuario" placeholder="Nombre de usuario único" />
+            </div>
+            <div class="campo">
+                <label for="agregar-password">Contraseña</label>
+                <input type="password" id="agregar-password" placeholder="Mínimo 6 caracteres" />
+            </div>
+            <div class="campo">
+                <label for="agregar-confirmar">Confirmar contraseña</label>
+                <input type="password" id="agregar-confirmar" placeholder="Repite la contraseña" />
+            </div>
+
+            <div class="modal-btns">
+                <button class="btn btn-outline" onclick="cerrarModal('modal-agregar')">Cancelar</button>
+                <button class="btn btn-primary" onclick="guardarNuevoUsuario()">Crear usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../Models/Cuenta.js"></script>
+    <script src="../../Models/CAhorros.js"></script>
+    <script src="../../Models/CCorriente.js"></script>
+    <script src="../../Models/TCredito.js"></script>
+    <script src="../../Models/Movimientos.js"></script>
+    <script src="../../Models/Cliente.js"></script>
+    <script src="../../Models/Autenticacion.js"></script>
+    <script src="../../Models/Transaccion.js"></script>
+    <script src="../../Models/Transferencia.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

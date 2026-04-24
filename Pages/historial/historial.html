@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CavyBank — Historial de Movimientos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="historial.css" />
+</head>
+<body>
+
+    <div id="pantalla-sin-sesion" class="sin-sesion-wrapper oculto">
+        <div class="sin-sesion-caja">
+            <div class="sin-sesion-icono">🔒</div>
+            <h2>Acceso restringido</h2>
+            <p class="sin-sesion-texto">Debes iniciar sesión para ver tus movimientos.</p>
+            <a href="../login/login.html" class="sin-sesion-link">← Ir al inicio de sesión</a>
+        </div>
+    </div>
+
+    <div id="pantalla-principal">
+
+        <header class="mov-header">
+            <span class="mov-header-logo">🏦 CavyBank</span>
+            <span class="mov-header-titulo">Historial de Movimientos</span>
+            <a href="../index/index.html" class="mov-header-back">← Volver al panel</a>
+        </header>
+
+        <main class="mov-main">
+
+            <div class="resumen-cliente">
+                <div id="rc-avatar" class="rc-avatar">?</div>
+                <div class="rc-info">
+                    <div id="rc-nombre" class="rc-nombre">Cargando...</div>
+                    <div id="rc-id" class="rc-id">ID: —</div>
+                    <div id="rc-fecha" class="rc-fecha">—</div>
+                </div>
+                <div class="rc-saldo-total">
+                    <span class="rcs-label">Saldo total disponible</span>
+                    <span id="rc-total" class="rcs-monto">$0</span>
+                </div>
+            </div>
+
+            <div id="tarjetas-resumen" class="tarjetas-resumen"></div>
+
+            <div class="filtros-section">
+                <div class="filtros-row">
+
+                    <div class="filtro-grupo">
+                        <label for="filt-cuenta">Cuenta</label>
+                        <select id="filt-cuenta" onchange="aplicarFiltros()">
+                            <option value="">Todas las cuentas</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="filt-tipo">Tipo</label>
+                        <select id="filt-tipo" onchange="aplicarFiltros()">
+                            <option value="">Todos</option>
+                            <option value="entrada">Solo entradas ⬆</option>
+                            <option value="salida">Solo salidas ⬇</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="filt-buscar">Buscar</label>
+                        <input
+                            type="text"
+                            id="filt-buscar"
+                            placeholder="Ej: Transferencia, retiro..."
+                            oninput="aplicarFiltros()"
+                        />
+                    </div>
+
+                    <button class="btn-limpiar" onclick="limpiarFiltros()">
+                        Limpiar filtros
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="mov-encabezado">
+                <span class="mov-enc-titulo">Movimientos</span>
+                <span id="mov-contador" class="mov-contador">0 movimiento(s)</span>
+            </div>
+
+            <div class="mov-lista-wrapper">
+                <ul id="lista-mov"></ul>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../../Models/Cuenta.js"></script>
+    <script src="../../Models/CAhorros.js"></script>
+    <script src="../../Models/CCorriente.js"></script>
+    <script src="../../Models/TCredito.js"></script>
+    <script src="../../Models/Movimientos.js"></script>
+    <script src="../../Models/Cliente.js"></script>
+    <script src="../../Models/Autenticacion.js"></script>
+    <script src="../../Models/Transaccion.js"></script>
+    <script src="../../Models/Transferencia.js"></script>
+    <script src="historial.js"></script>
+
+</body>
+</html>

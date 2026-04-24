@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CavyBank — Iniciar Sesión</title>
+    <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index/index.html" class="nav-logo">🏦 CavyBank</a>
+        <a href="../registro/registro.html" class="btn-nav">Registrarse</a>
+    </nav>
+
+    <main class="contenedor">
+        <div class="tarjeta">
+
+            <div class="encabezado">
+                <div class="icono-lock">🔐</div>
+                <h1>Iniciar Sesión</h1>
+                <p>Accede a tu cuenta CavyBank</p>
+            </div>
+
+            <div id="mensaje" class="mensaje oculto"></div>
+
+            <div id="contadorIntentos" class="contador oculto">
+                ⚠️ Intentos fallidos: <span id="numeroIntentos">0</span> / 3
+            </div>
+
+            <div id="formularioLogin">
+
+                <div class="campo">
+                    <label for="usuario">👤 Usuario</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        placeholder="Tu nombre de usuario"
+                        autocomplete="username"
+                    />
+                    <span class="error" id="error-usuario"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">🔒 Contraseña</label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        placeholder="Tu contraseña"
+                        autocomplete="current-password"
+                    />
+                    <span class="error" id="error-contrasena"></span>
+                </div>
+
+                <button type="button" id="btnIngresar" class="btn-principal">
+                    Ingresar
+                </button>
+
+            </div>
+
+            <p class="link-abajo">
+                ¿No tienes cuenta?
+                <a href="../registro/registro.html">Regístrate aquí</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script src="../../Models/Cuenta.js"></script>
+    <script src="../../Models/CAhorros.js"></script>
+    <script src="../../Models/CCorriente.js"></script>
+    <script src="../../Models/TCredito.js"></script>
+    <script src="../../Models/Movimientos.js"></script>
+    <script src="../../Models/Cliente.js"></script>
+    <script src="../../Models/Autenticacion.js"></script>
+    <script src="../../Models/Transaccion.js"></script>
+    <script src="../../Models/Transferencia.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>
