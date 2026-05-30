@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cavy Bank — Crear cuenta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="registro.css" />
+</head>
+<body>
+
+    <div class="registro-layout">
+
+        <div class="reg-lateral">
+            <div class="reg-lateral-contenido">
+                <div class="reg-logo">
+                    <div class="logo-mark">CB</div>
+                    CAVY BANK
+                </div>
+                <h2>Únete a la banca digital del futuro</h2>
+                <p>Al registrarte obtienes tus tres productos bancarios listos para usar de inmediato.</p>
+
+                <div class="beneficios">
+                    <div class="beneficio">
+                        <span class="b-icono b-purple">🏦</span>
+                        <div><b>Cuenta de Ahorros</b><p>Depósito inicial a tu elección — genera 1.5% mensual</p></div>
+                    </div>
+                    <div class="beneficio">
+                        <span class="b-icono b-verde">💳</span>
+                        <div><b>Cuenta Corriente</b><p>Depósito inicial a tu elección — sobregiro del 20%</p></div>
+                    </div>
+                    <div class="beneficio">
+                        <span class="b-icono b-gray">💎</span>
+                        <div><b>Tarjeta de Crédito</b><p>Cupo de $5.000.000 — 0% hasta 2 cuotas</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reg-form-lado">
+            <div class="reg-form-card">
+
+                <a href="../index/index.html" class="btn-volver">← Volver al inicio</a>
+
+                <h2>Crear mi cuenta</h2>
+                <p class="form-sub">Completa el formulario para comenzar</p>
+
+                <div id="alerta-reg" class="alerta" style="display:none;"></div>
+
+                <div class="campos-grid">
+
+                    <div class="campo campo-completo">
+                        <label>Número de identificación <span class="req">*</span></label>
+                        <input type="text" id="reg-id" placeholder="Cédula o pasaporte" maxlength="20" />
+                        <span class="campo-ayuda">Sin puntos ni espacios</span>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label>Nombre completo <span class="req">*</span></label>
+                        <input type="text" id="reg-nombre" placeholder="Tu nombre completo" maxlength="80" />
+                    </div>
+
+                    <div class="campo">
+                        <label>Celular <span class="req">*</span></label>
+                        <input type="tel" id="reg-celular" placeholder="3001234567" maxlength="15" />
+                    </div>
+
+                    <div class="campo">
+                        <label>Nombre de usuario <span class="req">*</span></label>
+                        <input
+                            type="text"
+                            id="reg-usuario"
+                            placeholder="usuario_único"
+                            maxlength="30"
+                            oninput="validarUsuarioDisponible()"
+                        />
+                        <span class="campo-ayuda" id="ayuda-usuario">Solo letras, números y guion bajo</span>
+                    </div>
+
+                    <div class="campo">
+                        <label>Contraseña <span class="req">*</span></label>
+                        <div class="input-pass">
+                            <input
+                                type="password"
+                                id="reg-pass"
+                                placeholder="Mínimo 6 caracteres"
+                                oninput="evaluarFortaleza()"
+                            />
+                            <button type="button" class="toggle-pass" onclick="togglePass('reg-pass', this)">👁</button>
+                        </div>
+                        <div class="fortaleza-barra">
+                            <div id="fortaleza-fill"></div>
+                        </div>
+                        <span class="campo-ayuda" id="fortaleza-texto"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label>Confirmar contraseña <span class="req">*</span></label>
+                        <div class="input-pass">
+                            <input
+                                type="password"
+                                id="reg-pass2"
+                                placeholder="Repite tu contraseña"
+                                oninput="verificarCoincidencia()"
+                            />
+                            <button type="button" class="toggle-pass" onclick="togglePass('reg-pass2', this)">👁</button>
+                        </div>
+                        <span class="campo-ayuda" id="ayuda-pass2"></span>
+                    </div>
+
+                </div>
+
+                <div class="deposito-sep">
+                    <span>💰 Depósito inicial <span class="campo-opt">(opcional)</span></span>
+                </div>
+                <p class="deposito-desc">
+                    Ingresa el dinero con el que deseas abrir cada cuenta.
+                    Puedes dejar en $0 si prefieres consignar después.
+                </p>
+
+                <div class="campos-grid">
+                    <div class="campo">
+                        <label>🏦 Depósito Cuenta Ahorros</label>
+                        <div class="input-money">
+                            <span class="money-prefix">$</span>
+                            <input type="number" id="reg-saldo-ahorros" placeholder="0" min="0" step="1000" />
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label>💳 Depósito Cuenta Corriente</label>
+                        <div class="input-money">
+                            <span class="money-prefix">$</span>
+                            <input type="number" id="reg-saldo-corriente" placeholder="0" min="0" step="1000" />
+                        </div>
+                    </div>
+                </div>
+
+                <label class="terminos">
+                    <input type="checkbox" id="acepta-terminos" />
+                    <span>
+                        Acepto los <a href="#">Términos y Condiciones</a>
+                        y la <a href="#">Política de Privacidad</a> de Cavy Bank.
+                    </span>
+                </label>
+
+                <button class="btn btn-gold btn-bloque" id="btn-registrar" onclick="registrarse()">
+                    Crear mi cuenta en Cavy Bank
+                </button>
+
+                <p class="form-enlace">
+                    ¿Ya tienes cuenta?
+                    <a href="../index/index.html?login=1">Inicia sesión</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../Models/Cuenta.js"></script>
+    <script src="../../Models/CAhorros.js"></script>
+    <script src="../../Models/CCorriente.js"></script>
+    <script src="../../Models/TCredito.js"></script>
+    <script src="../../Models/Movimientos.js"></script>
+    <script src="../../Models/Cliente.js"></script>
+    <script src="../../Models/Autenticacion.js"></script>
+    <script src="../../Models/Transaccion.js"></script>
+    <script src="../../Models/Transferencia.js"></script>
+    <script src="registro.js"></script>
+
+</body>
+</html>

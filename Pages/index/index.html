@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cavy Bank – Banca Digital</title>
+    <meta name="description" content="Cavy Bank: tu banca digital moderna, segura y sin complicaciones." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+    <div id="pantalla-inicio" class="pantalla activa">
+
+        <nav class="navbar">
+            <div class="nav-logo">
+                <div class="logo-mark">CB</div>
+                <div class="logo-text">
+                    <span class="logo-nombre">CAVY BANK</span>
+                    <span class="logo-slogan">Financial Solutions</span>
+                </div>
+            </div>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <button class="btn btn-outline" onclick="mostrarPantalla('pantalla-login')">Ingresar</button>
+                <button class="btn btn-primary" onclick="irARegistro()">Abrir cuenta</button>
+            </div>
+
+            <button class="nav-hamburger" id="btn-hamburger" onclick="toggleMenu()" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <!-- Ambient background blobs -->
+            <div class="hero-blob hero-blob-1"></div>
+            <div class="hero-blob hero-blob-2"></div>
+            <div class="hero-blob hero-blob-3"></div>
+            <div class="hero-grid-lines"></div>
+
+            <div class="hero-inner">
+                <!-- LEFT: Copy -->
+                <div class="hero-copy">
+                    <div class="hero-badge">✦ Nueva banca digital 2025</div>
+
+                    <h1 class="hero-titulo">
+                        Tu dinero,<br />
+                        <span class="hero-titulo-highlight">inteligente</span><br />
+                        y seguro.
+                    </h1>
+
+                    <p class="hero-desc">Cavy Bank ofrece cuentas de ahorro, corriente y crédito con la tecnología y seguridad que mereces.</p>
+
+                    <div class="hero-btns">
+                        <button class="btn btn-primary btn-lg" onclick="irARegistro()">Crear cuenta gratis</button>
+                        <button class="btn btn-ghost btn-lg" onclick="mostrarPantalla('pantalla-login')">Acceder a mi banca <span class="arrow-icon">→</span></button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-num">1.5%</span>
+                            <span class="stat-label">Interés mensual ahorro</span>
+                        </div>
+                        <div class="stat-sep"></div>
+                        <div class="stat">
+                            <span class="stat-num">20%</span>
+                            <span class="stat-label">Sobregiro corriente</span>
+                        </div>
+                        <div class="stat-sep"></div>
+                        <div class="stat">
+                            <span class="stat-num">$5M</span>
+                            <span class="stat-label">Cupo tarjeta crédito</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Card visual -->
+                <div class="hero-visual">
+                    <div class="card-scene">
+                        <!-- Glow halo behind card -->
+                        <div class="card-halo"></div>
+
+                        <!-- Back card (stacked) -->
+                        <div class="tarjeta-back"></div>
+
+                        <!-- Main card -->
+                        <div class="tarjeta-demo">
+                            <div class="card-header">
+                                <span class="card-banco">CAVY BANK</span>
+                                <span class="card-tipo">PLATINUM</span>
+                            </div>
+                            <div class="card-chip"><div class="chip-rect"></div></div>
+                            <div class="card-numero">•••• &nbsp;•••• &nbsp;•••• &nbsp;4291</div>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="card-label">TITULAR</span>
+                                    <span class="card-value">CAVY BANK</span>
+                                </div>
+                                <div>
+                                    <span class="card-label">VENCE</span>
+                                    <span class="card-value">12/28</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Decorative orbit ring -->
+                        <div class="orbit-ring orbit-ring-1"></div>
+                        <div class="orbit-ring orbit-ring-2"></div>
+
+                        <!-- Mini stat pills anchored to card -->
+                        <div class="card-pill card-pill-br">
+                            <div class="pill-dot pill-dot-purple"></div>
+                            <div class="pill-content">
+                                <span class="pill-label">Rendimiento mensual</span>
+                                <span class="pill-value green">+1.5% / mes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="seccion-servicios" id="servicios">
+            <div class="sec-header">
+                <span class="sec-badge">Nuestros Productos</span>
+                <h2>Todo lo que necesitas<br/>en un solo banco</h2>
+            </div>
+            <div class="servicios-grid">
+                <div class="serv-card">
+                    <div class="serv-icono-wrap">
+                        <div class="serv-icono">🏦</div>
+                    </div>
+                    <h3>Cuenta de Ahorros</h3>
+                    <p>Genera rendimientos automáticos con una tasa del 1.5% mensual aplicada en cada retiro.</p>
+                    <ul class="serv-lista">
+                        <li>Interés 1.5% mensual</li>
+                        <li>Sin cuota de manejo</li>
+                        <li>Consignaciones ilimitadas</li>
+                    </ul>
+                    <div class="serv-cta">Abrir cuenta →</div>
+                </div>
+                <div class="serv-card serv-destacado">
+                    <div class="serv-badge-pop">Más popular</div>
+                    <div class="serv-icono-wrap">
+                        <div class="serv-icono">💳</div>
+                    </div>
+                    <h3>Cuenta Corriente</h3>
+                    <p>Flexibilidad total con sobregiro del 20% sobre tu saldo disponible.</p>
+                    <ul class="serv-lista">
+                        <li>Sobregiro 20%</li>
+                        <li>Transferencias sin límite</li>
+                        <li>Ideal para nómina</li>
+                    </ul>
+                    <div class="serv-cta serv-cta-purple">Abrir cuenta →</div>
+                </div>
+                <div class="serv-card">
+                    <div class="serv-icono-wrap">
+                        <div class="serv-icono">💎</div>
+                    </div>
+                    <h3>Tarjeta de Crédito</h3>
+                    <p>Financia tus compras a cuotas con cupo de $5.000.000 y tasas desde 0%.</p>
+                    <ul class="serv-lista">
+                        <li>Cupo: $5.000.000</li>
+                        <li>0% hasta 2 cuotas</li>
+                        <li>1.9% de 3 a 6 cuotas</li>
+                    </ul>
+                    <div class="serv-cta">Solicitar →</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="seccion-nosotros" id="nosotros">
+            <div class="nosotros-grid">
+                <div class="nosotros-copy">
+                    <span class="sec-badge">¿Por qué Cavy Bank?</span>
+                    <h2>Banca moderna con valores sólidos</h2>
+                    <p>Combinamos tecnología de punta con un servicio cercano y transparente.</p>
+                    <div class="valores-grid">
+                        <div class="valor">
+                            <div class="valor-icon">🔒</div>
+                            <div>
+                                <b>Seguridad</b>
+                                <p>Bloqueo automático tras 3 intentos fallidos.</p>
+                            </div>
+                        </div>
+                        <div class="valor">
+                            <div class="valor-icon">⚡</div>
+                            <div>
+                                <b>Velocidad</b>
+                                <p>Transacciones instantáneas las 24 horas.</p>
+                            </div>
+                        </div>
+                        <div class="valor">
+                            <div class="valor-icon">🌿</div>
+                            <div>
+                                <b>Transparencia</b>
+                                <p>Sin letras pequeñas. Tasas visibles siempre.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nosotros-numeros">
+                    <div class="num-card">
+                        <span class="num-grande">+12K</span>
+                        <span>Clientes activos</span>
+                    </div>
+                    <div class="num-card">
+                        <span class="num-grande">99.9%</span>
+                        <span>Disponibilidad</span>
+                    </div>
+                    <div class="num-card">
+                        <span class="num-grande">5★</span>
+                        <span>Satisfacción</span>
+                    </div>
+                    <div class="num-card">
+                        <span class="num-grande">2020</span>
+                        <span>Fundación</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><span class="logo-mark-sm">CB</span> CAVY BANK</div>
+                    <p>Banca digital colombiana. Segura, rápida y transparente.</p>
+                </div>
+                <div><h4>Productos</h4><a>Cuenta de Ahorros</a><a>Cuenta Corriente</a><a>Tarjeta de Crédito</a></div>
+                <div><h4>Empresa</h4><a>Sobre nosotros</a><a>Trabaja con nosotros</a><a>Noticias</a></div>
+                <div><h4>Contacto</h4><a>📧 info@cavybank.co</a><a>📞 604 444 0000</a><a>📍 Medellín, Colombia</a></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Cavy Bank S.A.</span>
+                <div class="redes"><a href="#">Twitter</a> · <a href="#">LinkedIn</a> · <a href="#">Instagram</a></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="pantalla-login" class="pantalla">
+        <div class="auth-layout">
+            <div class="auth-lateral">
+                <div class="auth-lateral-contenido">
+                    <div class="auth-logo"><span class="logo-mark-sm">CB</span> CAVY BANK</div>
+                    <h2>Bienvenido de vuelta</h2>
+                    <p>Accede a tu banca digital de forma segura.</p>
+                    <div class="auth-feat"><span>🔒</span> Acceso seguro cifrado</div>
+                    <div class="auth-feat"><span>⚡</span> Disponible 24/7</div>
+                    <div class="auth-feat"><span>📱</span> Desde cualquier dispositivo</div>
+                </div>
+            </div>
+            <div class="auth-form-lado">
+                <div class="auth-form-card">
+                    <button class="btn-volver" onclick="mostrarPantalla('pantalla-inicio')">← Inicio</button>
+                    <h2>Iniciar sesión</h2>
+                    <p class="form-sub">Ingresa tus credenciales para acceder</p>
+                    <div id="alerta-login" class="alerta" style="display:none;"></div>
+                    <div id="intentos-box" class="intentos-box" style="display:none;"></div>
+                    <div id="bloqueado-box" class="bloqueado-box" style="display:none;">
+                        🔒 Cuenta bloqueada. Contacta soporte: <b>604 444 0000</b>
+                    </div>
+                    <div class="campo">
+                        <label>Usuario</label>
+                        <input type="text" id="login-usuario" placeholder="Tu nombre de usuario" autocomplete="username" />
+                    </div>
+                    <div class="campo">
+                        <label>Contraseña</label>
+                        <input type="password" id="login-pass" placeholder="Tu contraseña"
+                               autocomplete="current-password"
+                               onkeydown="if(event.key==='Enter') iniciarSesion()" />
+                    </div>
+                    <button class="btn btn-primary btn-bloque" id="btn-login" onclick="iniciarSesion()">
+                        Ingresar a mi cuenta
+                    </button>
+                    <p class="form-enlace">¿No tienes cuenta? <a onclick="irARegistro()">Regístrate aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL -->
+    <div id="pantalla-panel" class="pantalla">
+        <div class="panel-topbar">
+            <div class="panel-logo"><span class="logo-mark-sm">CB</span> CAVY BANK</div>
+            <div class="panel-usuario">
+                <div class="panel-avatar" id="panel-avatar">?</div>
+                <div class="panel-info">
+                    <span id="panel-nombre">Usuario</span>
+                    <span class="panel-rol">Cliente Cavy Bank</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+
+        <div class="panel-layout">
+            <aside class="panel-sidebar">
+                <div class="sidebar-grupo-titulo">Mi Banca</div>
+                <div class="sid-item activo" data-sec="saldo" onclick="irSeccion('saldo',this)"><span>💰</span> Mis productos</div>
+                <div class="sid-item" data-sec="consignar" onclick="irSeccion('consignar',this)"><span>⬆️</span> Consignar</div>
+                <div class="sid-item" data-sec="retirar" onclick="irSeccion('retirar',this)"><span>⬇️</span> Retirar</div>
+                <div class="sid-item" data-sec="transferir" onclick="irSeccion('transferir',this)"><span>↔️</span> Transferir</div>
+                <div class="sid-item" data-sec="movimientos" onclick="irSeccion('movimientos',this)"><span>📋</span> Movimientos</div>
+                <div class="sidebar-sep"></div>
+                <div class="sidebar-grupo-titulo">Tarjeta de Crédito</div>
+                <div class="sid-item sid-item-tc" data-sec="tc" onclick="irSeccion('tc',this)"><span>💎</span> Mi Tarjeta TC</div>
+                <div class="sidebar-sep"></div>
+                <div class="sidebar-grupo-titulo">Configuración</div>
+                <div class="sid-item" data-sec="perfil" onclick="irSeccion('perfil',this)"><span>👤</span> Mi perfil</div>
+            </aside>
+
+            <main class="panel-main">
+                <section id="sec-saldo" class="sec activa">
+                    <div class="sec-titulo">Mis Productos <span class="sec-sub">Selecciona una cuenta para ver el detalle</span></div>
+                    <div id="grid-cuentas" class="cuentas-grid"></div>
+                    <div id="detalle-saldo" class="detalle-saldo" style="display:none;">
+                        <div class="detalle-etiqueta" id="detalle-label">Cuenta</div>
+                        <div class="detalle-monto" id="detalle-monto">$0</div>
+                        <div class="detalle-num" id="detalle-num">N° —</div>
+                    </div>
+                </section>
+
+                <section id="sec-consignar" class="sec">
+                    <div class="sec-titulo">Consignar <span class="sec-sub">Deposita dinero en tu cuenta</span></div>
+                    <div id="alerta-consignar" class="alerta" style="display:none;"></div>
+                    <div class="op-card">
+                        <div class="campo"><label>Cuenta destino</label><select id="sel-consignar"></select></div>
+                        <div class="campo"><label>Monto ($)</label><input type="number" id="monto-consignar" placeholder="Ej: 500000" min="1" /></div>
+                        <button class="btn btn-success btn-bloque" onclick="consignar()">Confirmar consignación</button>
+                    </div>
+                </section>
+
+                <section id="sec-retirar" class="sec">
+                    <div class="sec-titulo">Retirar <span class="sec-sub">Retira dinero de tu cuenta</span></div>
+                    <div id="alerta-retirar" class="alerta" style="display:none;"></div>
+                    <div class="op-card">
+                        <div class="campo"><label>Cuenta origen</label><select id="sel-retirar" onchange="onCambioRetiro()"></select></div>
+                        <div class="campo"><label>Monto ($)</label><input type="number" id="monto-retirar" placeholder="Ej: 200000" min="1" oninput="calcularCuota()" /></div>
+                        <div id="panel-cuotas" style="display:none;">
+                            <div class="campo">
+                                <label>Número de cuotas</label>
+                                <select id="num-cuotas" onchange="calcularCuota()">
+                                    <option value="1">1 cuota — sin interés</option>
+                                    <option value="2">2 cuotas — sin interés</option>
+                                    <option value="3">3 cuotas — 1.9% mensual</option>
+                                    <option value="4">4 cuotas — 1.9% mensual</option>
+                                    <option value="5">5 cuotas — 1.9% mensual</option>
+                                    <option value="6">6 cuotas — 1.9% mensual</option>
+                                    <option value="7">7 cuotas — 2.3% mensual</option>
+                                    <option value="12">12 cuotas — 2.3% mensual</option>
+                                    <option value="24">24 cuotas — 2.3% mensual</option>
+                                </select>
+                            </div>
+                            <div id="resumen-cuota" class="resumen-cuota" style="display:none;">
+                                <div class="rc-fila"><span>Capital</span> <span id="rc-capital"></span></div>
+                                <div class="rc-fila"><span>Tasa mensual</span> <span id="rc-tasa"></span></div>
+                                <div class="rc-fila"><span>Cuotas</span> <span id="rc-num"></span></div>
+                                <div class="rc-fila rc-total"><span>Cuota mensual</span><span id="rc-cuota"></span></div>
+                            </div>
+                        </div>
+                        <div id="info-limite-retiro" class="info-limite"></div>
+                        <button class="btn btn-danger btn-bloque" onclick="retirar()">Confirmar retiro</button>
+                    </div>
+                </section>
+
+                <section id="sec-transferir" class="sec">
+                    <div class="sec-titulo">Transferir <span class="sec-sub">Entre cuentas o a otros usuarios</span></div>
+                    <div id="alerta-transferir" class="alerta" style="display:none;"></div>
+                    <div class="op-card">
+                        <div class="campo"><label>Cuenta origen</label><select id="sel-transf-origen" onchange="actualizarDestinosTransf()"></select></div>
+                        <div class="campo"><label>Cuenta destino</label><select id="sel-transf-destino"></select></div>
+                        <div class="campo"><label>Monto ($)</label><input type="number" id="monto-transf" placeholder="Ej: 100000" min="1" /></div>
+                        <button class="btn btn-secondary btn-bloque" onclick="transferir()">Confirmar transferencia</button>
+                    </div>
+                </section>
+
+                <section id="sec-movimientos" class="sec">
+                    <div class="sec-titulo">Movimientos <span class="sec-sub">Historial por cuenta</span></div>
+                    <div class="mov-filtro"><select id="sel-mov-cuenta" onchange="renderMovimientos()"></select></div>
+                    <div class="mov-contenedor"><ul id="lista-movimientos" class="mov-lista"></ul></div>
+                </section>
+
+
+                <!-- ══════════ TARJETA DE CRÉDITO ══════════ -->
+                <section id="sec-tc" class="sec">
+                    <div class="sec-titulo">Tarjeta de Crédito <span class="sec-sub">Compras, pagos y movimientos exclusivos de tu TC</span></div>
+
+                    <!-- Mini card visual -->
+                    <div class="tc-card-wrap">
+                        <div class="tc-card-visual">
+                            <div class="tc-card-header">
+                                <span class="tc-card-bank">CAVY BANK</span>
+                                <span class="tc-card-badge">PLATINUM</span>
+                            </div>
+                            <div class="tc-card-chip"><div class="tc-chip-inner"></div></div>
+                            <div class="tc-card-numero" id="tc-card-num">•••• •••• •••• ——</div>
+                            <div class="tc-card-footer">
+                                <div class="tc-card-foot-item">
+                                    <span class="tc-card-flabel">CUPO DISPONIBLE</span>
+                                    <span class="tc-card-fval" id="tc-card-cupo">—</span>
+                                </div>
+                                <div class="tc-card-foot-item">
+                                    <span class="tc-card-flabel">DEUDA ACTUAL</span>
+                                    <span class="tc-card-fval tc-deuda-val" id="tc-card-deuda">—</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tc-card-stats">
+                            <div class="tc-stat-item">
+                                <span class="tc-stat-label">Cupo total</span>
+                                <span class="tc-stat-val" id="tc-stat-cupo-total">—</span>
+                            </div>
+                            <div class="tc-stat-item">
+                                <span class="tc-stat-label">Disponible</span>
+                                <span class="tc-stat-val green" id="tc-stat-disponible">—</span>
+                            </div>
+                            <div class="tc-stat-item">
+                                <span class="tc-stat-label">Deuda</span>
+                                <span class="tc-stat-val tc-deuda-val" id="tc-stat-deuda">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sin TC disponible -->
+                    <div id="tc-sin-tarjeta" class="tc-empty" style="display:none;">
+                        <div class="tc-empty-icon">💳</div>
+                        <p>No tienes una tarjeta de crédito activa.</p>
+                    </div>
+
+                    <!-- Tabs TC -->
+                    <div id="tc-tabs-wrap" class="tabs-tc" style="display:none;">
+                        <button class="tab-tc activo" id="tab-tc-comprar-btn" onclick="tabTC('comprar',this)">💳 Comprar</button>
+                        <button class="tab-tc" id="tab-tc-avance-btn" onclick="tabTC('avance',this)">💵 Avance</button>
+                        <button class="tab-tc" id="tab-tc-pagar-btn" onclick="tabTC('pagar',this)">✔ Pagar</button>
+                        <button class="tab-tc" id="tab-tc-movs-btn" onclick="tabTC('movimientos',this)">📋 Movimientos</button>
+                    </div>
+
+                    <!-- COMPRAR -->
+                    <div id="tc-tab-comprar" class="op-card" style="display:none;">
+                        <div id="alerta-tc-comprar" class="alerta" style="display:none;"></div>
+                        <div id="tc-info-cupo" class="info-limite"></div>
+                        <div class="campo"><label>Monto de la compra ($)</label>
+                            <input type="number" id="tc-monto-comprar" placeholder="Ej: 200000" min="1" oninput="calcularCuotaTC()" />
+                        </div>
+                        <div class="campo">
+                            <label>Número de cuotas</label>
+                            <select id="tc-num-cuotas" onchange="calcularCuotaTC()">
+                                <option value="1">1 cuota — sin interés</option>
+                                <option value="2">2 cuotas — sin interés</option>
+                                <option value="3">3 cuotas — 1.9% mensual</option>
+                                <option value="4">4 cuotas — 1.9% mensual</option>
+                                <option value="5">5 cuotas — 1.9% mensual</option>
+                                <option value="6">6 cuotas — 1.9% mensual</option>
+                                <option value="7">7 cuotas — 2.3% mensual</option>
+                                <option value="12">12 cuotas — 2.3% mensual</option>
+                                <option value="24">24 cuotas — 2.3% mensual</option>
+                            </select>
+                        </div>
+                        <div id="tc-resumen-cuota" class="resumen-cuota" style="display:none;">
+                            <div class="rc-fila"><span>Capital</span><span id="tc-rc-capital"></span></div>
+                            <div class="rc-fila"><span>Tasa mensual</span><span id="tc-rc-tasa"></span></div>
+                            <div class="rc-fila"><span>Cuotas</span><span id="tc-rc-num"></span></div>
+                            <div class="rc-fila rc-total"><span>Cuota mensual</span><span id="tc-rc-cuota"></span></div>
+                        </div>
+                        <button class="btn btn-danger btn-bloque" onclick="comprarTC()">Confirmar compra</button>
+                    </div>
+
+
+                    <!-- AVANCE EN EFECTIVO -->
+                    <div id="tc-tab-avance" class="op-card" style="display:none;">
+                        <div id="alerta-tc-avance" class="alerta" style="display:none;"></div>
+                        <div class="tc-avance-banner">
+                            <div class="tc-avance-ico">💵</div>
+                            <div>
+                                <div class="tc-avance-titulo">Avance en efectivo</div>
+                                <div class="tc-avance-desc">Obtén dinero en efectivo usando tu cupo disponible. La tasa de avance es fija al <strong>2.9% mensual</strong>, independiente del número de cuotas.</div>
+                            </div>
+                        </div>
+                        <div id="tc-info-avance" class="info-limite" style="margin-top:.8rem;"></div>
+                        <div class="campo"><label>Cuenta destino del dinero</label>
+                            <select id="tc-sel-avance-destino"></select>
+                        </div>
+                        <div class="campo"><label>Monto del avance ($)</label>
+                            <input type="number" id="tc-monto-avance" placeholder="Ej: 300000" min="1" oninput="calcularResumenAvanceTC()" />
+                        </div>
+                        <div class="campo">
+                            <label>Número de cuotas</label>
+                            <select id="tc-avance-cuotas" onchange="calcularResumenAvanceTC()">
+                                <option value="1">1 cuota — 2.9% mensual</option>
+                                <option value="2">2 cuotas — 2.9% mensual</option>
+                                <option value="3">3 cuotas — 2.9% mensual</option>
+                                <option value="6">6 cuotas — 2.9% mensual</option>
+                                <option value="12">12 cuotas — 2.9% mensual</option>
+                                <option value="24">24 cuotas — 2.9% mensual</option>
+                                <option value="36">36 cuotas — 2.9% mensual</option>
+                            </select>
+                        </div>
+                        <div id="tc-resumen-avance" class="resumen-cuota" style="display:none;">
+                            <div class="rc-fila"><span>Capital solicitado</span><span id="tc-av-capital"></span></div>
+                            <div class="rc-fila"><span>Tasa mensual</span><span id="tc-av-tasa"></span></div>
+                            <div class="rc-fila"><span>Cuotas</span><span id="tc-av-num"></span></div>
+                            <div class="rc-fila rc-total"><span>Cuota mensual</span><span id="tc-av-cuota"></span></div>
+                            <div class="rc-fila"><span>Total a pagar</span><span id="tc-av-total"></span></div>
+                        </div>
+                        <button class="btn btn-avance btn-bloque" onclick="avanceTC()">Solicitar avance en efectivo</button>
+                    </div>
+
+                    <!-- PAGAR -->
+                    <div id="tc-tab-pagar" class="op-card" style="display:none;">
+                        <div id="alerta-tc-pagar" class="alerta" style="display:none;"></div>
+                        <div id="tc-info-deuda" class="info-limite"></div>
+                        <div class="campo"><label>Cuenta origen del pago</label>
+                            <select id="tc-sel-cuenta-pago"></select>
+                        </div>
+                        <div class="campo"><label>Monto a pagar ($)</label>
+                            <input type="number" id="tc-monto-pagar" placeholder="Ej: 500000" min="1" />
+                        </div>
+                        <button class="btn btn-success btn-bloque" onclick="pagarTC()">Confirmar pago</button>
+                    </div>
+
+                    <!-- MOVIMIENTOS TC -->
+                    <div id="tc-tab-movimientos" style="display:none;">
+                        <div class="mov-contenedor" style="margin-top:1.5rem;">
+                            <ul id="tc-lista-movimientos" class="mov-lista"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-perfil" class="sec">
+                    <div class="sec-titulo">Mi Perfil <span class="sec-sub">Gestiona tus datos</span></div>
+                    <div id="alerta-perfil" class="alerta" style="display:none;"></div>
+                    <div class="tabs-perfil">
+                        <button class="tab activo" onclick="tabPerfil('datos',this)">Datos personales</button>
+                        <button class="tab" onclick="tabPerfil('pass',this)">Cambiar contraseña</button>
+                    </div>
+                    <div id="tab-datos" class="op-card">
+                        <div class="campo"><label>Identificación</label><input type="text" id="perf-id" readonly class="input-readonly" /></div>
+                        <div class="campo"><label>Nombre completo</label><input type="text" id="perf-nombre" /></div>
+                        <div class="campo"><label>Celular</label><input type="tel" id="perf-celular" /></div>
+                        <div class="campo"><label>Usuario</label><input type="text" id="perf-usuario" readonly class="input-readonly" /></div>
+                        <button class="btn btn-primary btn-bloque" onclick="guardarPerfil()">Guardar cambios</button>
+                    </div>
+                    <div id="tab-pass" class="op-card" style="display:none;">
+                        <div class="campo"><label>Usuario</label><input type="text" id="pass-usuario" placeholder="Tu nombre de usuario" /></div>
+                        <div class="campo"><label>Contraseña actual</label><input type="password" id="pass-actual" placeholder="Tu contraseña actual" /></div>
+                        <div class="campo"><label>Nueva contraseña</label><input type="password" id="pass-nueva" placeholder="Mínimo 6 caracteres" /></div>
+                        <div class="campo"><label>Confirmar nueva contraseña</label><input type="password" id="pass-confirmar" placeholder="Repite la nueva contraseña" /></div>
+                        <button class="btn btn-primary btn-bloque" onclick="cambiarPassword()">Cambiar contraseña</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../Models/Cuenta.js"></script>
+    <script src="../../Models/CAhorros.js"></script>
+    <script src="../../Models/CCorriente.js"></script>
+    <script src="../../Models/TCredito.js"></script>
+    <script src="../../Models/Movimientos.js"></script>
+    <script src="../../Models/Cliente.js"></script>
+    <script src="../../Models/Autenticacion.js"></script>
+    <script src="../../Models/Transaccion.js"></script>
+    <script src="../../Models/Transferencia.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

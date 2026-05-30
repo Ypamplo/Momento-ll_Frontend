@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cavy Bank — Iniciar Sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+    <div class="auth-layout">
+
+        <div class="auth-lateral">
+            <div class="auth-lateral-contenido">
+                <div class="auth-logo">
+                    <span class="logo-mark-sm">CB</span>
+                    CAVY BANK
+                </div>
+                <h2>Bienvenido de vuelta</h2>
+                <p>Accede a tu banca digital de forma segura desde cualquier dispositivo.</p>
+                <div class="auth-feat"><span>🔒</span> Acceso seguro cifrado SSL</div>
+                <div class="auth-feat"><span>⚡</span> Disponible 24/7</div>
+                <div class="auth-feat"><span>📱</span> Desde cualquier dispositivo</div>
+            </div>
+        </div>
+
+        <div class="auth-form-lado">
+            <div class="auth-form-card">
+
+                <a href="../index/index.html" class="btn-volver">← Volver al inicio</a>
+
+                <h1>Iniciar sesión</h1>
+                <p class="form-sub">Ingresa tus credenciales para acceder</p>
+
+                <div id="mensaje" class="mensaje oculto"></div>
+
+                <div id="contadorIntentos" class="contador oculto">
+                    ⚠️ Intentos fallidos: <span id="numeroIntentos">0</span> / 3
+                </div>
+
+                <div id="formularioLogin">
+                    <div class="campo">
+                        <label for="usuario">Usuario</label>
+                        <input
+                            type="text"
+                            id="usuario"
+                            placeholder="Tu nombre de usuario"
+                            autocomplete="username"
+                        />
+                        <span class="error" id="error-usuario"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="contrasena">Contraseña</label>
+                        <input
+                            type="password"
+                            id="contrasena"
+                            placeholder="Tu contraseña"
+                            autocomplete="current-password"
+                        />
+                        <span class="error" id="error-contrasena"></span>
+                    </div>
+
+                    <button type="button" id="btnIngresar" class="btn-principal">
+                        Ingresar a mi cuenta
+                    </button>
+                </div>
+
+                <p class="link-abajo">
+                    ¿No tienes cuenta?
+                    <a href="../registro/registro.html">Regístrate aquí</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../Models/Cuenta.js"></script>
+    <script src="../../Models/CAhorros.js"></script>
+    <script src="../../Models/CCorriente.js"></script>
+    <script src="../../Models/TCredito.js"></script>
+    <script src="../../Models/Movimientos.js"></script>
+    <script src="../../Models/Cliente.js"></script>
+    <script src="../../Models/Autenticacion.js"></script>
+    <script src="../../Models/Transaccion.js"></script>
+    <script src="../../Models/Transferencia.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>

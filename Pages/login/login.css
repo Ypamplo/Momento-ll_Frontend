@@ -1,0 +1,356 @@
+/* ── Variables (sistema unificado Cavy Bank) ─────────────── */
+:root {
+    --nu-purple:     #8A05BE;
+    --nu-purple-lt:  #A020D0;
+    --nu-purple-dk:  #6A0091;
+    --nu-green:      #00C974;
+    --bg:            #0A0A0A;
+    --surface-1:     #141414;
+    --surface-2:     #1E1E1E;
+    --surface-3:     #2A2A2A;
+    --border:        rgba(255,255,255,.08);
+    --border-purple: rgba(138,5,190,.35);
+    --text-1:        #FFFFFF;
+    --text-2:        rgba(255,255,255,.65);
+    --text-3:        rgba(255,255,255,.38);
+    --danger:        #FF4444;
+    --danger-bg:     rgba(255,68,68,.12);
+    --success-bg:    rgba(0,201,116,.12);
+    --purple-bg:     rgba(138,5,190,.12);
+    --r-sm:          8px;
+    --r-md:          14px;
+    --r-lg:          20px;
+    --r-xl:          28px;
+    --r-full:        9999px;
+    --shadow-purple: 0 8px 32px rgba(138,5,190,.35);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-1);
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; cursor: pointer; }
+
+/* ── Layout split ────────────────────────────────────────── */
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+@media (max-width: 750px) {
+    .auth-layout { grid-template-columns: 1fr; }
+    .auth-lateral { display: none; }
+}
+
+/* ── Panel lateral decorativo ────────────────────────────── */
+.auth-lateral {
+    background:
+        radial-gradient(ellipse at 30% 30%, rgba(138,5,190,.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 80%, rgba(0,201,116,.08) 0%, transparent 50%),
+        var(--surface-1);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-lateral::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(138,5,190,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(138,5,190,.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+.auth-lateral-contenido {
+    max-width: 360px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--text-1);
+    margin-bottom: 2rem;
+}
+
+.logo-mark-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nu-purple);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+.auth-lateral h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin-bottom: .65rem;
+}
+
+.auth-lateral p {
+    color: var(--text-2);
+    font-size: .88rem;
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+}
+
+.auth-feat {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    font-size: .875rem;
+    color: var(--text-2);
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.auth-feat:last-child { border-bottom: none; }
+.auth-feat > span { font-size: 1rem; flex-shrink: 0; }
+
+/* ── Lado del formulario ─────────────────────────────────── */
+.auth-form-lado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    background: var(--bg);
+}
+
+.auth-form-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* ── Botón volver ────────────────────────────────────────── */
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--text-3);
+    font-size: .83rem;
+    font-weight: 500;
+    margin-bottom: 1.75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    padding: 0;
+    transition: color .15s;
+    text-decoration: none;
+}
+.btn-volver:hover { color: var(--text-1); }
+
+/* ── Título ──────────────────────────────────────────────── */
+.auth-form-card h1,
+.auth-form-card h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    margin-bottom: .2rem;
+}
+
+.form-sub {
+    color: var(--text-3);
+    font-size: .875rem;
+    margin-bottom: 1.6rem;
+}
+
+/* ── Alertas ─────────────────────────────────────────────── */
+.alerta, .mensaje {
+    padding: .75rem 1rem;
+    border-radius: var(--r-md);
+    font-size: .84rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.exito, .alerta.exito {
+    background: var(--success-bg);
+    border: 1px solid rgba(0,201,116,.3);
+    color: var(--nu-green);
+}
+
+.error-general, .alerta.error {
+    background: var(--danger-bg);
+    border: 1px solid rgba(255,68,68,.3);
+    color: #FF6B6B;
+}
+
+.bloqueado {
+    background: var(--danger-bg);
+    border: 1px solid rgba(255,68,68,.3);
+    color: #FF6B6B;
+    text-align: center;
+    font-weight: 600;
+}
+
+.contador, .intentos-box {
+    background: rgba(255,170,0,.08);
+    border: 1px solid rgba(255,170,0,.3);
+    border-radius: var(--r-md);
+    padding: .6rem 1rem;
+    font-size: .82rem;
+    color: #FFAA00;
+    margin-bottom: .85rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.oculto { display: none; }
+
+/* ── Campos ──────────────────────────────────────────────── */
+.campo { margin-bottom: 1rem; }
+
+.campo label {
+    display: block;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--text-3);
+    margin-bottom: .4rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.campo input {
+    width: 100%;
+    padding: .75rem 1rem;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    color: var(--text-1);
+    font-family: 'Inter', sans-serif;
+    font-size: .88rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: var(--nu-purple);
+    box-shadow: 0 0 0 3px rgba(138,5,190,.15);
+}
+
+.campo input::placeholder { color: var(--text-3); }
+
+.campo input.invalido { border-color: rgba(255,68,68,.5); }
+
+.error {
+    color: #FF6B6B;
+    font-size: .75rem;
+    margin-top: .3rem;
+    display: block;
+    min-height: 1rem;
+}
+
+/* ── Botón principal ─────────────────────────────────────── */
+.btn-principal {
+    width: 100%;
+    padding: .88rem;
+    background: var(--nu-purple);
+    color: #fff;
+    border: none;
+    border-radius: var(--r-full);
+    font-family: 'Inter', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .01em;
+    transition: all .2s cubic-bezier(.4,0,.2,1);
+    margin-top: .25rem;
+}
+
+.btn-principal:hover:not(:disabled) {
+    background: var(--nu-purple-lt);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-purple);
+}
+
+.btn-principal:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* ── Enlace inferior ─────────────────────────────────────── */
+.link-abajo {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: .84rem;
+    color: var(--text-3);
+}
+
+.link-abajo a {
+    color: var(--nu-purple-lt);
+    font-weight: 600;
+    transition: opacity .15s;
+}
+
+.link-abajo a:hover { opacity: .8; }
+
+/* ── Navbar mínima (compatibilidad) ──────────────────────── */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .75rem 2.5rem;
+    background: rgba(10,10,10,.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: .05em;
+}
+
+.btn-nav {
+    padding: .45rem 1.1rem;
+    border: 1.5px solid var(--border-purple);
+    border-radius: var(--r-full);
+    background: transparent;
+    color: var(--text-1);
+    font-size: .83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+}
+
+.btn-nav:hover {
+    background: var(--purple-bg);
+    border-color: var(--nu-purple);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .auth-form-lado { padding: 2rem 1.25rem; }
+}
