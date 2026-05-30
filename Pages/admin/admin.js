@@ -4,9 +4,13 @@ window.addEventListener("DOMContentLoaded", function () {
 
     if (!esAdmin) {
         alert("Acceso restringido. Solo administradores.");
+<<<<<<< HEAD
         // Limpiar sesión de usuario normal para que el admin pueda autenticarse
         sessionStorage.removeItem("cavybank_sesion");
         window.location.href = "../login/login.html?admin=1";
+=======
+        window.location.href = "../login/login.html";
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
         return;
     }
 
@@ -303,6 +307,11 @@ document.addEventListener("keydown", function (e) {
 
 function cerrarSesionAdmin() {
     sessionStorage.removeItem("cavybank_admin");
+<<<<<<< HEAD
     sessionStorage.removeItem("cavybank_sesion");
     window.location.href = "../login/login.html?admin=1";
+=======
+
+    window.location.href = "../login/login.html";
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
 }

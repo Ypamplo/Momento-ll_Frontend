@@ -62,7 +62,10 @@ function irSeccion(id, itemEl) {
     if (id === "movimientos") { poblarSelectsCuentas(); renderMovimientos(); }
     if (id === "retirar") { poblarSelectsCuentas(); onCambioRetiro(); }
     if (id === "consignar" || id === "transferir") poblarSelectsCuentas();
+<<<<<<< HEAD
     if (id === "tc") cargarSeccionTC();
+=======
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
 }
 
 function irARegistro() {
@@ -171,8 +174,11 @@ function renderGridCuentas() {
     for (let i = 0; i < auth.sesionActiva.cuentas.length; i++) {
         const cuenta = auth.sesionActiva.cuentas[i];
 
+<<<<<<< HEAD
         if (cuenta.tipo === "Crédito") continue; // La TC tiene su propia sección
 
+=======
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
         let clase;
         if (cuenta.tipo === "Ahorros") clase = "t-ahorros";
         else if (cuenta.tipo === "Corriente") clase = "t-corriente";
@@ -234,6 +240,7 @@ function poblarSelectsCuentas() {
     const cliente = auth.sesionActiva;
     if (cliente === null) return;
 
+<<<<<<< HEAD
     // Todos los selects excluyen TC — la TC tiene su propia sección
     const idsTodas = []; // (vacío — ya no hay selects que incluyan TC)
     // Todos excluyen TC
@@ -244,6 +251,17 @@ function poblarSelectsCuentas() {
         if (sel === null) continue;
         const previo = sel.value;
         sel.innerHTML = "";
+=======
+    const idsSelect = ["sel-consignar", "sel-retirar", "sel-transf-origen", "sel-mov-cuenta"];
+
+    for (let i = 0; i < idsSelect.length; i++) {
+        const sel = document.getElementById(idsSelect[i]);
+        if (sel === null) continue;
+
+        const previo = sel.value;
+        sel.innerHTML = "";
+
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
         for (let j = 0; j < cliente.cuentas.length; j++) {
             const cuenta = cliente.cuentas[j];
             const op = document.createElement("option");
@@ -251,6 +269,7 @@ function poblarSelectsCuentas() {
             op.textContent = "Cuenta " + cuenta.tipo + " (" + cuenta.numeroCuenta + ") — " + fmt(cuenta.saldo);
             sel.appendChild(op);
         }
+<<<<<<< HEAD
         if (previo !== "") sel.value = previo;
     }
 
@@ -267,6 +286,9 @@ function poblarSelectsCuentas() {
             op.textContent = "Cuenta " + cuenta.tipo + " (" + cuenta.numeroCuenta + ") — " + fmt(cuenta.saldo);
             sel.appendChild(op);
         }
+=======
+
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
         if (previo !== "") sel.value = previo;
     }
 
@@ -315,7 +337,14 @@ function onCambioRetiro() {
     const infoLimite = document.getElementById("info-limite-retiro");
     if (panelCuotas === null || infoLimite === null) return;
 
+<<<<<<< HEAD
     if (cuenta.tipo === "Corriente") {
+=======
+    if (cuenta.tipo === "Crédito") {
+        panelCuotas.style.display = "block";
+        infoLimite.textContent = "Cupo disponible: " + fmt(cuenta.saldo);
+    } else if (cuenta.tipo === "Corriente") {
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
         panelCuotas.style.display = "none";
         infoLimite.textContent = "Saldo: " + fmt(cuenta.saldo) +
             " | Límite con sobregiro 20%: " + fmt(cuenta.limiteRetiro);
@@ -410,7 +439,11 @@ function actualizarDestinosTransf() {
 
     for (let i = 0; i < auth.sesionActiva.cuentas.length; i++) {
         const c = auth.sesionActiva.cuentas[i];
+<<<<<<< HEAD
         if (c.numeroCuenta !== origenNum && c.tipo !== "Crédito") {
+=======
+        if (c.numeroCuenta !== origenNum) {
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
             const op = document.createElement("option");
             op.value = "propio:" + c.numeroCuenta;
             op.textContent = "[Mía] Cuenta " + c.tipo + " (" + c.numeroCuenta + ")";
@@ -635,6 +668,7 @@ function tabPerfil(tab, el) {
     limpiarAlerta("alerta-perfil");
 }
 
+<<<<<<< HEAD
 
 // ══════════════════════════════════════
 // TARJETA DE CRÉDITO — Funciones
@@ -974,6 +1008,8 @@ function renderMovimientosTC() {
     }
 }
 
+=======
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
 window.addEventListener("DOMContentLoaded", function () {
 
     const params = new URLSearchParams(window.location.search);

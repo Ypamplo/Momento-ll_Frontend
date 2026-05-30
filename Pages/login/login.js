@@ -107,6 +107,7 @@ document.addEventListener("keydown", function (evento) {
 
 window.addEventListener("DOMContentLoaded", function () {
 
+<<<<<<< HEAD
     const params = new URLSearchParams(window.location.search);
 
     // Si viene del flujo admin (?admin=1), limpiar sesión usuario y mostrar formulario
@@ -115,6 +116,8 @@ window.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+=======
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
     const sesionExistente = auth.restaurarSesion();
 
     if (sesionExistente !== null) {
@@ -122,6 +125,11 @@ window.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+<<<<<<< HEAD
+=======
+    const params = new URLSearchParams(window.location.search);
+
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
     if (params.get("logout") === "1") {
         mostrarMensaje("Sesión cerrada correctamente.", "exito");
     }

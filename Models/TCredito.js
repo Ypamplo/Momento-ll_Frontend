@@ -53,6 +53,7 @@ class TCredito extends Cuenta {
             deuda: this._deuda
         };
     }
+<<<<<<< HEAD
 }
 // Pago a tarjeta de crédito
 TCredito.prototype.pagar = function(monto) {
@@ -64,3 +65,6 @@ TCredito.prototype.pagar = function(monto) {
     this._registrarMovimiento("Pago a tarjeta de crédito", pagoReal, true);
     return { pagoReal, nuevaDeuda: this._deuda, nuevoCupo: this._saldo };
 };
+=======
+}
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8

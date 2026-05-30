@@ -3,14 +3,19 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<<<<<<< HEAD
     <title>Cavy Bank — Iniciar Sesión</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+=======
+    <title>CavyBank — Iniciar Sesión</title>
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
     <link rel="stylesheet" href="login.css" />
 </head>
 <body>
 
+<<<<<<< HEAD
     <div class="auth-layout">
 
         <div class="auth-lateral">
@@ -78,6 +83,65 @@
         </div>
 
     </div>
+=======
+    <nav class="navbar">
+        <a href="../index/index.html" class="nav-logo">🏦 CavyBank</a>
+        <a href="../registro/registro.html" class="btn-nav">Registrarse</a>
+    </nav>
+
+    <main class="contenedor">
+        <div class="tarjeta">
+
+            <div class="encabezado">
+                <div class="icono-lock">🔐</div>
+                <h1>Iniciar Sesión</h1>
+                <p>Accede a tu cuenta CavyBank</p>
+            </div>
+
+            <div id="mensaje" class="mensaje oculto"></div>
+
+            <div id="contadorIntentos" class="contador oculto">
+                ⚠️ Intentos fallidos: <span id="numeroIntentos">0</span> / 3
+            </div>
+
+            <div id="formularioLogin">
+
+                <div class="campo">
+                    <label for="usuario">👤 Usuario</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        placeholder="Tu nombre de usuario"
+                        autocomplete="username"
+                    />
+                    <span class="error" id="error-usuario"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">🔒 Contraseña</label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        placeholder="Tu contraseña"
+                        autocomplete="current-password"
+                    />
+                    <span class="error" id="error-contrasena"></span>
+                </div>
+
+                <button type="button" id="btnIngresar" class="btn-principal">
+                    Ingresar
+                </button>
+
+            </div>
+
+            <p class="link-abajo">
+                ¿No tienes cuenta?
+                <a href="../registro/registro.html">Regístrate aquí</a>
+            </p>
+
+        </div>
+    </main>
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
 
     <script src="../../Models/Cuenta.js"></script>
     <script src="../../Models/CAhorros.js"></script>
@@ -91,4 +155,8 @@
     <script src="login.js"></script>
 
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> f96a00495bcfd6a650e3148ae33a4415c7701cd8
